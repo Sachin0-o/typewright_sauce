@@ -2,7 +2,7 @@
 
 End-to-end UI testing framework targeting [SauceDemo](https://www.saucedemo.com) using Playwright and TypeScript.
 
-#Automated Testing
+# Testing
 All the automated testing are on tests/ui
 
 ## Setup
