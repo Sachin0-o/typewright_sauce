@@ -1,12 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../../pages/LoginPage';
 
 test('user can Login sucessfully', async ({ page }) => {
-  // 1. Go to the website
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+  const loginPage = new LoginPage(page);
+  await loginPage.login();
 
   // 2. Verify that the user is logged in successfully
   const inventoryPageTitle = await page.locator('.title').textContent();
