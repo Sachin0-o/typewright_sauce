@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
 
+
 test('Adding product to cart', async({page}, testInfo) =>{
     const reportData = {
         products: [
