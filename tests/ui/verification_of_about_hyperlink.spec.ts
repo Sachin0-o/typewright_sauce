@@ -12,5 +12,4 @@ test('Working of About Page Hyperlink', async({ page })=>{
 
     await expect(page).toHaveURL(/.saucelabs.com/);
 
-
 }) 
