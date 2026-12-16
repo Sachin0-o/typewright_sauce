@@ -16,7 +16,7 @@ test('checkout requires a first name when required fields are empty', async ({ p
   await page.locator('[data-test="lastName"]').fill('');
   await page.locator('[data-test="postalCode"]').fill('45628');
 
-  await expect(page.locator('[data-test="error"]')).toHaveText('Error: Last Name is required');
+  await expect(page.locator('[data-test="error"]')).toHaveText('Error: First Name is required');
 });
 
 
