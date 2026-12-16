@@ -23,6 +23,6 @@ test('Sorting Product from high to low', async({page}) =>{
     const firstProcuct = page.locator('.inventory_item_name').first();
     await page.locator('[data-test="product-sort-container"]').selectOption('hilo');
 
-    await expect(firstProcuct).toHaveText('Sauce Labs Fleece Jacket')
+    await expect(firstProcuct).toHaveText('Sauce Labs Fleece Jacket');
     
 });
