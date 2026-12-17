@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
-
+import { LoginPage
+  
+ } from '../../../pages/LoginPage'; 
 test('checkout requires a first name when required fields are empty', async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.login();
@@ -11,10 +12,6 @@ test('checkout requires a first name when required fields are empty', async ({ p
   await page.locator('[data-test="shopping-cart-badge"]').click();
   await page.locator('[data-test="checkout"]').click();
   await page.locator('[data-test="continue"]').click();
-
-  await page.locator('[data-test="firstName"]').fill('');
-  await page.locator('[data-test="lastName"]').fill('hello');
-  await page.locator('[data-test="postalCode"]').fill('45628');
 
   await expect(page.locator('[data-test="error"]')).toHaveText('Error: First Name is required');
 });

@@ -9,11 +9,11 @@ test('adding multiple product to cart ', async ({page}) =>{
     await expect(page.locator('[data-test="title"]')).toHaveText('Products');
 
     await page.locator('#add-to-cart-sauce-labs-backpack').click();
-        await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1')
+    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1')
 
 
     await page.locator('#add-to-cart-sauce-labs-bike-light').click();
-        await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('2')
+    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('2')
 
 
     await page.locator('#add-to-cart-sauce-labs-bolt-t-shirt').click();
