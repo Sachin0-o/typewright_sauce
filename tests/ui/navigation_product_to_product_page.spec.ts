@@ -29,5 +29,5 @@ test('Navigation from product to product detail page', async ({ page })=> {
    await page.locator('[data-test="back-to-products"]').click();
    await page.locator('#item_3_title_link').click();
    await expect(page.locator('[data-test="item-test.allthethings()-t-shirt-(red)-img"]')).toBeVisible();
-
+   
 })
