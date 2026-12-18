@@ -2,10 +2,13 @@
 
 End-to-end UI testing framework targeting [SauceDemo](https://www.saucedemo.com) using Playwright and TypeScript.
 
-# Testing
+# All The Test are on /test/ui
 All the automated testing are on tests/ui
 
-## Setup
+# Notes, Test Case, And Bug Report are on /docs 
+
+
+# Setup
 
 1. Install dependencies:
    ```b
