@@ -1,5 +1,6 @@
 import{ test, expect} from '@playwright/test'
 import 'dotenv/config'
+import { stringify } from 'querystring';
 
 test.use({
     baseURL: 'https://reqres.in',
@@ -19,3 +20,5 @@ test('GET - Retrieve existing user', async ({ request }) => {
   expect(responseObject.data[0].first_name).toBe('George');
   expect(responseObject.data[0].last_name).toBe('Bluth');
 });
+
+

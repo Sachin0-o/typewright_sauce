@@ -39,3 +39,20 @@ test('POST - Create a user', async ({ request }) => {
   expect(body.createdAt).toBeDefined();
 
 });
+
+
+test('Invalid data', async ({ request }) => {
+  const invalidData = '{ invalid json }';
+
+  const response = await request.post('/api/users', {
+    headers: {
+      'content-type': 'application/json'
+    },
+    data: invalidData
+  });
+
+  console.log('status', response.status());
+  console.log('Response', await response.text());
+
+  expect(response.status()).toBe(400);
+});
