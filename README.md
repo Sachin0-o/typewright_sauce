@@ -3,10 +3,24 @@
 End-to-end UI testing framework targeting [SauceDemo](https://www.saucedemo.com) using Playwright and TypeScript.
 
 # All The Test are on /test/ui
-All the automated testing are on tests/ui
+Automated testing are on tests/ui
+            📦tests
+             ┣📂ui
+              ┣ 📂negative-test
+
+
+API testing using Playwright are on test/api
+
+            📦tests
+             ┣ 📂api
+
+API testing using PostMan are on postman/collection
+
+            📦postman
+             ┣ 📂collection
+
 
 # Notes, Test Case, And Bug Report are on /docs 
-
 
 # Setup
 
