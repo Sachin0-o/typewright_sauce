@@ -6,18 +6,18 @@ End-to-end UI testing framework targeting [SauceDemo](https://www.saucedemo.com)
 Automated testing are on tests/ui
             📦tests
              ┣📂ui
-              ┣ 📂negative-test
+              ┣📂negative-test
 
 
 API testing using Playwright are on test/api
 
             📦tests
-             ┣ 📂api
+             ┣📂api
 
 API testing using PostMan are on postman/collection
 
             📦postman
-             ┣ 📂collection
+             ┣📂collection
 
 
 # Notes, Test Case, And Bug Report are on /docs 

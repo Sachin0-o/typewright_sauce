@@ -1,0 +1,513 @@
+{
+  "info": {
+    "_postman_id": "4b0b96c0-4d20-4fe4-9d29-09631cfac394",
+    "name": "GraphQL_testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57348143",
+    "_collection_link": "https://go.postman.co/collection/57348143-4b0b96c0-4d20-4fe4-9d29-09631cfac394?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01_get_all_character",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.test(\"GQL-01: 200 OK & no errors\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(body.errors).to.be.undefined;",
+              "});",
+              "",
+              "pm.test(\"Results should be an array\", () => {",
+              "        pm.expect(body.data.characters.results).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\r\n  characters {\r\n    info {\r\n      count\r\n      pages\r\n    }\r\n    results {\r\n      id\r\n      name\r\n      status\r\n      species\r\n      gender\r\n    }\r\n  }\r\n}"
+          }
+        },
+        "url": {
+          "raw": "https://rickandmortyapi.com/graphql",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02_get_specific_character",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.test(\"200 OK & no errors\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(body.errors).to.be.undefined;",
+              "});",
+              "pm.test(\"result presented\", () => {",
+              "  pm.expect(body.data.character.info.page).to.ab(\"1\");",
+              "  pm.expect(body.data.character.results).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"query\": \"query GetCharacter($page: Int) { character(page: $page) { info{ count page next prev } result {id name}}}\",\r\n  \"variables\": { \"page\": \"2\" }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://rickandmortyapi.com/graphql",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03_filter_character_by_name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.test(\"200 OK & no errors\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(body.errors).to.be.undefined;",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\r\n    character(id:1){\r\n      id\r\n      name\r\n      status\r\n      species\r\n      gender\r\n    }\r\n}",
+            "variables": ""
+          }
+        },
+        "url": {
+          "raw": "https://rickandmortyapi.com/graphql",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04_filter_by_status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK & no errors\", () => {",
+              "  pm.response.to.have.status(200);})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\r\n    characters(filter:{status: \"Alive\"}){\r\n        results{\r\n            id\r\n            name\r\n            status\r\n            species\r\n            gender\r\n        }\r\n    }\r\n}"
+          }
+        },
+        "url": {
+          "raw": "https://rickandmortyapi.com/graphql",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05_filter_pagination",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK & no errors\", () => {",
+              "  pm.response.to.have.status(200);})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\r\n    characters(page:2){\r\n        info {\r\n            count\r\n            pages\r\n        }\r\n        results{\r\n            id\r\n            name\r\n            status\r\n            species\r\n            gender\r\n        }\r\n    }\r\n}",
+            "variables": ""
+          }
+        },
+        "url": {
+          "raw": "https://rickandmortyapi.com/graphql",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06_invalid_id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.test(\"200 OK & no errors\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(body.errors).to.be.undefined;",
+              "});",
+              "pm.test(\"Character data is null\", () => {",
+              "    pm.expect(body.data.character).to.be.null;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\r\n    character(id:5684){\r\n      id\r\n      name\r\n      status\r\n      species\r\n      gender\r\n    }\r\n}"
+          }
+        },
+        "url": {
+          "raw": "https://rickandmortyapi.com/graphql",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07_invalid_page",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK & no errors\", () => {",
+              "  pm.response.to.have.status(200);})",
+              "",
+              "pm.test(\"Response time is less than 200ms\", () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "pm.test(\"null page\", () =>{",
+              "    pm.expect(pm.response.json().data.characters.info.pages).to.be.null;",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\r\n    characters(page:75){\r\n        info {\r\n            count\r\n            pages\r\n        }\r\n        results{\r\n            id\r\n            name\r\n            status\r\n            species\r\n            gender\r\n        }\r\n    }\r\n}"
+          }
+        },
+        "url": {
+          "raw": "https://rickandmortyapi.com/graphql",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08_invalid_status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK & no errors\", () => {",
+              "  pm.response.to.have.status(200);})",
+              "",
+              "pm.test('invalid status returns empty results', () => {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.characters.results).to.be.an('array').that.is.empty;",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\r\n    characters(filter:{status: \"unknowstatus\"}){\r\n        results{\r\n            id\r\n            name\r\n            status\r\n            species\r\n            gender\r\n        }\r\n    }\r\n}"
+          }
+        },
+        "url": {
+          "raw": "https://rickandmortyapi.com/graphql",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09_location",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK & no errors\", () => {",
+              "  pm.response.to.have.status(200);})",
+              "",
+              "",
+              "const jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Results should be an array\", () => {",
+              "    pm.expect(jsonData.data.locations.results).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Each result should have an id, name, type, and dimension\", () => {",
+              "     pm.expect(jsonData.data.locations.results).to.satisfy((results) => {",
+              "        return results.every((result) => ",
+              "        result.id !== \"\" &&",
+              "        result.name !== \"\" &&",
+              "        result.type !== \"\" &&",
+              "        result.dimension !== \"\"",
+              "        );",
+              "    });",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\r\n  locations {\r\n    results {\r\n      id\r\n      name\r\n      type\r\n      dimension\r\n    }\r\n  }\r\n}"
+          }
+        },
+        "url": {
+          "raw": "https://rickandmortyapi.com/graphql",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10_get_ep_details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK & no errors\", () => {",
+              "  pm.response.to.have.status(200);})",
+              "",
+              "",
+              "const jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Results should be an array\", () => {",
+              "       pm.expect(jsonData.data.episodes.results).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Each result should have an id, name, episode, and air_date\", () => {",
+              "  const results = jsonData.data.episodes.results;",
+              "  pm.expect(results).to.satisfy((results) => {",
+              "    return results.every((result) => ",
+              "      result.id !== \"\" && ",
+              "      result.name !== \"\" && ",
+              "      result.episode !== \"\" && ",
+              "      result.air_date !== \"\"",
+              "    );",
+              "  });",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\r\n  episodes {\r\n    results {\r\n      id\r\n      name\r\n      episode\r\n      air_date\r\n    }\r\n  }\r\n}"
+          }
+        },
+        "url": {
+          "raw": "https://rickandmortyapi.com/graphql",
+          "protocol": "https",
+          "host": [
+            "rickandmortyapi",
+            "com"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
