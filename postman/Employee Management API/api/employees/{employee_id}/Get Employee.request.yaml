@@ -1,0 +1,26 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/employees
+method: GET
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Get employess detail successfully", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response content type is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response time is less than 2000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+    language: text/javascript
+settings: {}
+examples: ./.resources/Get Employee.resources/examples
+order: 1000

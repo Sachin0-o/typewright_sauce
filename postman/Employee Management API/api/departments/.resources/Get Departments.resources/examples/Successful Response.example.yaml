@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/departments"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "name": "string",
+          "id": 9011,
+          "created_at": "1987-09-21T04:09:43.387Z",
+          "employee_count": 7300,
+          "description": ""
+        },
+        {
+          "name": "string",
+          "id": 6648,
+          "created_at": "2016-03-04T09:17:25.863Z",
+          "employee_count": 4645,
+          "description": ""
+        }
+      ]
+order: 1000

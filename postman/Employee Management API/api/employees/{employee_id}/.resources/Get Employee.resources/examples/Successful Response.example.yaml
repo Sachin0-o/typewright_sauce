@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/employees/:employee_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    employee_id: "1216"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "first_name": "string",
+        "last_name": "string",
+        "email": "7qtv@aoENDkUHIPIkEFgvpjcCHYZeppNYRrHo.pjd",
+        "phone_number": "string",
+        "position": "string",
+        "salary": "string",
+        "department_id": 4638,
+        "joining_date": "1952-01-26",
+        "department": {
+          "id": 7376,
+          "name": "string"
+        },
+        "id": 8559,
+        "employee_code": "string",
+        "created_at": "2011-02-06T17:09:10.732Z",
+        "status": "active"
+      }
+order: 1000

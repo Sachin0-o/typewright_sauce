@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/dashboard/stats"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "total": 9688,
+        "active": 2776,
+        "inactive": 8761,
+        "departments": [
+          {
+            "id": 2285,
+            "name": "string",
+            "employee_count": 3612
+          },
+          {
+            "id": 3777,
+            "name": "string",
+            "employee_count": 3461
+          }
+        ]
+      }
+order: 1000

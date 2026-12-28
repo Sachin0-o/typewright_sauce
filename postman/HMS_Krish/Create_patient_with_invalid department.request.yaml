@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://10.1.187.133:3000/api/patients
+method: POST
+headers:
+  ty: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "sachin",
+      "age": 15,
+      "department": "Card",
+      "status": "Admitted"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Department Check', function () {
+          const department = pm.response.json().department;
+          pm.expect('Cardiology','Neurology').to.include(department);
+      });
+    language: text/javascript
+order: 8615

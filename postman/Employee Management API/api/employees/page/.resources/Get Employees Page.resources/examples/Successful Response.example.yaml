@@ -1,0 +1,67 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/employees/page?page=1&page_size=10&search=&department_id=5448&status=active&sort_by=id&sort_order=asc"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    page: "1"
+    page_size: "10"
+    search: ""
+    department_id: "5448"
+    status: active
+    sort_by: id
+    sort_order: asc
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "first_name": "st",
+            "last_name": "string",
+            "email": "pbvAmkc6mFKE1x@KdbnkRzAaoWscTuSPYx.fkd",
+            "phone_number": "string",
+            "position": "string",
+            "salary": "string",
+            "department_id": 5491,
+            "joining_date": "1953-10-20",
+            "department": {
+              "id": 355,
+              "name": "string"
+            },
+            "id": 3680,
+            "employee_code": "string",
+            "created_at": "2007-12-14T21:58:27.534Z",
+            "status": "active"
+          },
+          {
+            "first_name": "string",
+            "last_name": "string",
+            "email": "eh01@pkpPDlqI.uhr",
+            "phone_number": "string",
+            "position": "string",
+            "salary": "string",
+            "department_id": 3114,
+            "joining_date": "1949-09-14",
+            "department": {
+              "id": 7168,
+              "name": "string"
+            },
+            "id": 1417,
+            "employee_code": "string",
+            "created_at": "1974-01-15T16:38:03.154Z",
+            "status": "active"
+          }
+        ],
+        "page": 3007,
+        "page_size": 1633,
+        "total": 3881,
+        "total_pages": 5842
+      }
+order: 1000

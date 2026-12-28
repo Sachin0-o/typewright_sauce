@@ -1,0 +1,57 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/employees
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+        "first_name": "Sam",
+        "last_name": "Jhon",
+        "email": "invalid",
+        "phone_number": "9826641940",
+        "position": "QA-intern",
+        "salary": "15an",
+        "department_id": 5,
+        "joining_date": "2026-12-24",
+        "status": "active"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Test 1: Verify HTTP status
+      pm.test("Status code should be 422", function () {
+          pm.response.to.have.status(422);
+      });
+
+      // Test 2: Verify JSON response
+      pm.test("Response should be JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      // Test 3: Verify validation errors
+      pm.test("Response contains validation errors", function () {
+          const response = pm.response.json();
+
+          pm.expect(response.detail).to.be.an("array");
+          pm.expect(response.detail).to.not.be.empty;
+      });
+
+      pm.test("Salary must be a valid number", function () {
+
+          pm.response.to.have.status(422);
+
+          const response = pm.response.json();
+
+          const salaryError = response.detail.find(
+              error => error.loc.includes("salary")
+          );
+
+          pm.expect(salaryError).to.exist;
+      });
+    language: text/javascript
+settings: {}
+examples: .resources/Create Employee with invalid salary.resources/examples
+order: 7000

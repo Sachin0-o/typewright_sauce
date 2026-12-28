@@ -1,0 +1,49 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/employees/5
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+        "first_name": "Sachin",
+        "last_name": "Ghimire",
+        "email": "sachin.test@example.com",
+        "phone_number": "9826641940",
+        "position": "QA",
+        "salary": "invalid",
+        "department_id": 5,
+        "joining_date": "2026-12-07",
+        "status": "active"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Test 1: Verify HTTP status
+      pm.test("Invalid salary update returns 422", function () {
+          pm.response.to.have.status(422);
+      });
+
+      // Test 2: Verify JSON response
+      pm.test("Response should be JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      // Test 3: Verify salary validation error
+      pm.test("Salary validation error exists", function () {
+          const response = pm.response.json();
+
+          pm.expect(response.detail).to.be.an("array");
+
+          const salaryError = response.detail.find(
+              error => error.loc.includes("salary")
+          );
+
+          pm.expect(salaryError).to.exist;
+      });
+    language: text/javascript
+settings: {}
+examples: .resources/Update Employee with invalid Salary.resources/examples
+order: 2662

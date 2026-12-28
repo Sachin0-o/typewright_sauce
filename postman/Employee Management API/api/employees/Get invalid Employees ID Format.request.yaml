@@ -1,0 +1,31 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/employees/abd
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Invalid employee ID returns 422", function () {
+          pm.response.to.have.status(422);
+      });
+
+      pm.test("Response should be JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Employee ID validation error exists", function () {
+          const response = pm.response.json();
+
+          pm.expect(response.detail).to.be.an("array");
+
+          const idError = response.detail.find(
+              error => error.loc.includes("employee_id")
+          );
+
+          pm.expect(idError).to.exist;
+      });
+    language: text/javascript
+settings: {}
+examples: .resources/Get invalid Employees ID Format.resources/examples
+order: 3593

@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/employees/:employee_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  employee_id: "1216"
+settings: {}
+examples: ./.resources/Delete Employee.resources/examples
+order: 3000

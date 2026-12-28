@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/departments
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Get departments successfully", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response content type is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response time is less than 2000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+    language: text/javascript
+settings: {}
+examples: ./.resources/Get Departments.resources/examples
+order: 2000

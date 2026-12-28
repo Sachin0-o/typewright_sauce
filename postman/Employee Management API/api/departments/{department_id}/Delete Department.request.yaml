@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/departments/{{department_id_design}}
+method: DELETE
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 204", function () {
+          pm.response.to.have.status(204);
+      });
+    language: text/javascript
+settings: {}
+examples: ./.resources/Delete Department.resources/examples
+order: 3000

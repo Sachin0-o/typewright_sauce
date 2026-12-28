@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/departments/1256"
+method: DELETE
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 404 or 422", function () {
+          pm.expect(pm.response.code).to.be.oneOf([404, 422]);
+      });
+    language: text/javascript
+settings: {}
+examples: .resources/Delete invalid Department.resources/examples
+order: 4000

@@ -1,0 +1,35 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/departments
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+        "name": "server",
+        "description": "Responsible for backend-server of the project"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Department created successfully", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+      });
+
+      pm.test("Department name is correct", function () {
+          const response = pm.response.json();
+
+          pm.expect(response.name).to.eql("server");
+      });
+
+      const response = pm.response.json();
+
+      if (response.id !== undefined) {
+          pm.environment.set("department_id", response.id);
+      }
+    language: text/javascript
+settings: {}
+examples: ./.resources/Create Department.resources/examples
+order: 3000

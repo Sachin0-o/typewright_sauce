@@ -1,0 +1,31 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/departments/{{department_id_design}}
+method: PUT
+headers:
+  Content-Type: application/json
+  "": ""
+body:
+  type: json
+  content: |-
+    {
+      "name": "Engineering Updated",
+      "description": "Updated department description"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 422", function () {
+          pm.response.to.have.status(422);
+      });
+
+      pm.test("Department response schema is valid", function () {
+          const json = pm.response.json();
+          pm.expect(json).to.have.all.keys("name", "description", "id", "created_at", "employee_count");
+          pm.expect(json.id).to.be.a("number");
+          pm.expect(json.name).to.be.a("string");
+          pm.expect(json.employee_count).to.be.a("number");
+      });
+    language: text/javascript
+settings: {}
+examples: .resources/Update Department by ID.resources/examples
+order: 2000

@@ -1,0 +1,26 @@
+$kind: http-request
+url: http://10.1.187.133:3000/api/patients
+method: POST
+headers:
+  ty: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Sachin",
+      "age": 25,
+      "department": "Cardiology",
+      "status": "Admitted"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Employee created successfully", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+      });
+
+      pm.test("Duplicate patient should not be created", function () {
+          pm.response.to.have.status(409);
+      });
+    language: text/javascript
+order: 5000

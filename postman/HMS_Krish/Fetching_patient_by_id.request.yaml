@@ -1,0 +1,27 @@
+$kind: http-request
+url: http://10.1.187.133:3000/api/patients/{{paitent_id}}
+method: GET
+headers:
+  ty: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Sachin",
+      "age": 25,
+      "department": "Cardiology",
+      "status": "Admitted"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Employee created successfully", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+      });
+
+      if ([200, 201].includes(pm.response.code)) {
+          const responseBody = pm.response.json();
+
+      }
+    language: text/javascript
+order: 9000

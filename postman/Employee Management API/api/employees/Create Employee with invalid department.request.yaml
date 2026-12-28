@@ -1,0 +1,36 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/employees
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+        "first_name": "Sam",
+        "last_name": "Jhon",
+        "email": "invalid",
+        "phone_number": "9826641940",
+        "position": "QA-intern",
+        "salary": "15an",
+        "department_id": 5858554,
+        "joining_date": "2026-12-24",
+        "status": "active"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Invalid department should be rejected", function () {
+          pm.expect(pm.response.code).to.be.oneOf([400, 404, 422]);
+      });
+
+      pm.test("Response contains an error", function () {
+          const response = pm.response.json();
+
+          pm.expect(response).to.have.property("detail");
+      });
+    language: text/javascript
+settings: {}
+examples: .resources/Create Employee with invalid department.resources/examples
+order: 9000

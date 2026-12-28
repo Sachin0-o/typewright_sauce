@@ -1,0 +1,35 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/employees/99999
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      // Test 1: Verify HTTP status
+      pm.test("Nonexistent employee returns 404", function () {
+          pm.response.to.have.status(404);
+      });
+
+      // Test 2: Verify JSON response
+      pm.test("Response should be JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      // Test 3: Verify error message
+      pm.test("Employee not found error", function () {
+          const response = pm.response.json();
+
+          pm.expect(response).to.have.property("detail");
+
+          const message =
+              typeof response.detail === "string"
+                  ? response.detail
+                  : JSON.stringify(response.detail);
+
+          pm.expect(message.toLowerCase()).to.include("not found");
+      });
+    language: text/javascript
+settings: {}
+examples: .resources/Get invalid Employees ID.resources/examples
+order: 3000

@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{bass_url}}/api/employees/"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get Employees Page.resources/examples
+order: 1000

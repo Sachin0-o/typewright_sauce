@@ -1,0 +1,44 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/employees
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+        "first_name": "Hain",
+        "last_name": "bill",
+        "email": "p.merry.test@example.com",
+        "phone_number": "4587815245",
+        "position": "QA-intern",
+        "salary": 5000,
+        "department_id": 5,
+        "joining_date": "2026-12-24",
+        "status": "active"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Duplicate email should be rejected", function () {
+
+          pm.expect(pm.response.code).to.be.oneOf([400, 409, 422]);
+
+          const response = pm.response.json();
+
+          const errorMessage =
+              typeof response.detail === "string"
+                  ? response.detail
+                  : JSON.stringify(response.detail);
+
+          pm.expect(errorMessage.toLowerCase()).to.include("email");
+
+          pm.expect(errorMessage.toLowerCase()).to.match(
+              /already exists|duplicate|already registered|already in use/
+          );
+      });
+    language: text/javascript
+settings: {}
+examples: .resources/Create Employee with duplicate email.resources/examples
+order: 10000

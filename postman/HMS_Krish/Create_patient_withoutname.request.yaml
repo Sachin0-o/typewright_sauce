@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://10.1.187.133:3000/api/patients
+method: POST
+headers:
+  ty: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "",
+      "age": 15,
+      "department": "Cardiology",
+      "status": "Admitted"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Name should not be empty', function () {
+
+          pm.expect(pm.response.json().error).to.eql('name must be a non-empty string');
+      });
+    language: text/javascript
+order: 8000

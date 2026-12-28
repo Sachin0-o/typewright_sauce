@@ -1,0 +1,53 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/employees"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "first_name": "string",
+          "last_name": "string",
+          "email": "MYv51Mydx@ccqsYFmyGVXiKZyIyxmLLIuQHpUMuYL.sc",
+          "phone_number": "string",
+          "position": "string",
+          "salary": "string",
+          "department_id": 2988,
+          "joining_date": "1970-12-30",
+          "department": {
+            "id": 7352,
+            "name": "string"
+          },
+          "id": 8292,
+          "employee_code": "string",
+          "created_at": "1956-02-24T10:58:04.541Z",
+          "status": "active"
+        },
+        {
+          "first_name": "string",
+          "last_name": "string",
+          "email": "q5e7@axdUnhy.hvra",
+          "phone_number": "string",
+          "position": "string",
+          "salary": "string",
+          "department_id": 715,
+          "joining_date": "1962-07-27",
+          "department": {
+            "id": 6,
+            "name": "string"
+          },
+          "id": 205,
+          "employee_code": "string",
+          "created_at": "1950-08-14T12:24:54.564Z",
+          "status": "active"
+        }
+      ]
+order: 1000

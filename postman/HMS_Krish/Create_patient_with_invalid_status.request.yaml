@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://10.1.187.133:3000/api/patients
+method: POST
+headers:
+  ty: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "sachin",
+      "age": 15,
+      "department": "Cardiology",
+      "status": "empty"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status Check', function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData.error).to.contain('status must be Pending, Admitted, or Discharged');
+      });
+    language: text/javascript
+order: 8987

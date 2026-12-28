@@ -1,0 +1,31 @@
+$kind: http-request
+name: Doctor_Detail
+url: http://10.1.187.133:3000/api/doctors
+method: POST
+headers:
+  type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "id": 55,
+      "name": "Dr. Harry",
+      "specialization": "Cardiologist",
+      "experience": 8
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Doctor created successfully", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+      });
+
+      if ([200, 201].includes(pm.response.code)) {
+          const responseBody = pm.response.json();
+
+          if (responseBody.id !== undefined) {
+              pm.environment.set("doc_id", responseBody.id);
+          }
+      }
+    language: text/javascript
+order: 2000

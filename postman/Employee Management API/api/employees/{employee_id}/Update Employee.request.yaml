@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/employees/:employee_id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  employee_id: "1216"
+body:
+  type: json
+  content: |-
+    {
+      "first_name": "string",
+      "last_name": "string",
+      "email": "4Ws7@TNzVoptYp.rio",
+      "phone_number": "string",
+      "position": "string",
+      "salary": "string",
+      "department_id": 6016,
+      "joining_date": "2025-07-12",
+      "status": "active"
+    }
+settings: {}
+examples: ./.resources/Update Employee.resources/examples
+order: 2000
