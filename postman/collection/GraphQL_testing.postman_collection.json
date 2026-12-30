@@ -3,8 +3,7 @@
     "_postman_id": "4b0b96c0-4d20-4fe4-9d29-09631cfac394",
     "name": "GraphQL_testing",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "57348143",
-    "_collection_link": "https://go.postman.co/collection/57348143-4b0b96c0-4d20-4fe4-9d29-09631cfac394?source=collection_link"
+    "_exporter_id": "57348143"
   },
   "item": [
     {
@@ -70,7 +69,7 @@
               "  pm.expect(body.errors).to.be.undefined;",
               "});",
               "pm.test(\"result presented\", () => {",
-              "  pm.expect(body.data.character.info.page).to.ab(\"1\");",
+              "  pm.expect(body.data.character.info.page).to.eql(2);",
               "  pm.expect(body.data.character.results).to.be.an(\"array\").that.is.not.empty;",
               "});"
             ]

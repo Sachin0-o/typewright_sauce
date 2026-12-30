@@ -28,6 +28,6 @@ API testing using PostMan are on postman/collection
    ```b
    npm init playwright@latest 
    npx playwright install 
-   npx playwright test 
-   npx playwright show-report 
-   npx tsc --noEmit 
+   npx playwright test --project=chromium
+   npx playwright test --project=firefox
+   npx playwright show-report

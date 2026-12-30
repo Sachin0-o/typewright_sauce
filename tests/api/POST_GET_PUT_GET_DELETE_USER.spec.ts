@@ -3,14 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import 'dotenv/config';
 
-const apiKey = process.env.api_key;
+const apiKey = process.env.REQRES_API_KEY || process.env.api_key;
 
 if (!apiKey) {
   throw new Error('API key is missing from .env');
 }
 
 test.use({
-  baseURL: 'https://reqres.in',
+  baseURL: process.env.REQRES_BASE_URL || 'https://reqres.in',
   extraHTTPHeaders: {
     'x-api-key': apiKey,
     'X-Reqres-Env': 'prod'

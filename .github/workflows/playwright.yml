@@ -20,6 +20,12 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
+      env:
+        SAUCE_USERNAME: standard_user
+        SAUCE_PASSWORD: secret_sauce
+        BASE_URL: https://www.saucedemo.com
+        REQRES_BASE_URL: https://reqres.in
+        REQRES_API_KEY: ${{ secrets.REQRES_API_KEY }}
       run: npm test
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}

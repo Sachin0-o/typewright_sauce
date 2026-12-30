@@ -2,9 +2,9 @@ import{test, expect} from '@playwright/test'
 import'dotenv/config'
 
 test.use({
-    baseURL: 'https://reqres.in',
+    baseURL: process.env.REQRES_BASE_URL || 'https://reqres.in',
     extraHTTPHeaders:{
-        'x-api-key': process.env.api_key || ''
+        'x-api-key': process.env.REQRES_API_KEY || process.env.api_key || ''
     }
 
 })
