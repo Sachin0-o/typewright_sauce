@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Approval Workflow QA Demo</title>
+  <style>
+    :root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #182230; background: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #172b4d; color: white; padding: 22px max(22px, calc((100% - 1120px)/2)); display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    h1 { font-size: 1.35rem; margin: 0 0 4px; } header p { margin:0; color:#cbd5e1; font-size:.9rem; }
+    main { max-width:1120px; margin:26px auto; padding:0 20px 50px; }
+    .toolbar, .panel { background:white; border:1px solid #e1e7ef; border-radius:12px; padding:18px; margin-bottom:18px; box-shadow:0 2px 8px #16243a0a; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    label { display:block; font-size:.84rem; font-weight:650; margin-bottom:6px; }
+    select, input { border:1px solid #cbd5e1; border-radius:7px; padding:9px 10px; font:inherit; min-width:150px; background:white; }
+    .user-control { display:flex; gap:12px; align-items:center; } .user-control label { margin:0; }
+    .grid { display:grid; grid-template-columns: minmax(260px, 340px) 1fr; gap:18px; align-items:start; }
+    h2 { font-size:1.05rem; margin:0 0 16px; }
+    .field { margin-bottom:13px; } .field input { width:100%; }
+    button { border:0; border-radius:7px; padding:8px 11px; font:inherit; font-weight:650; cursor:pointer; background:#e8eef7; color:#183153; }
+    button.primary { background:#2459a6; color:white; } button.danger { background:#fee4e2; color:#9b1c1c; } button:disabled { opacity:.45; cursor:not-allowed; }
+    #error-banner { display:none; background:#fff0ef; color:#9b1c1c; border:1px solid #ffc9c5; padding:11px 14px; border-radius:8px; margin-bottom:16px; }
+    .filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; } .filters select { min-width:130px; }
+    .table-wrap { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:.9rem; } th,td { padding:11px 9px; text-align:left; border-bottom:1px solid #edf0f4; white-space:nowrap; } th { color:#526174; font-size:.78rem; text-transform:uppercase; letter-spacing:.03em; }
+    .status { display:inline-block; border-radius:20px; padding:4px 8px; font-size:.72rem; font-weight:750; } .PENDING { background:#fff3cd; color:#805b00; } .APPROVED { background:#dcfce7; color:#166534; } .REJECTED { background:#fee2e2; color:#991b1b; }
+    .actions { display:flex; gap:6px; } .muted { color:#64748b; font-size:.85rem; } #notice { color:#166534; min-height:1.2em; font-size:.85rem; }
+    @media (max-width:780px) { header { align-items:flex-start; flex-direction:column; } .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>Approval Workflow</h1><p>Local QA practice app · Playwright · REST API · SQLite</p></div>
+    <div class="user-control"><label for="user-switcher">Acting as</label><select id="user-switcher" data-testid="user-switcher"></select></div>
+  </header>
+  <main>
+    <div id="error-banner" role="alert" data-testid="error-banner"></div>
+    <div class="toolbar"><div><strong id="current-user-name" data-testid="current-user-name">Loading user…</strong><div class="muted" id="current-user-role"></div></div><div class="muted">Mock login via the X-User-Id request header</div></div>
+    <div class="grid">
+      <section class="panel" aria-labelledby="create-heading">
+        <h2 id="create-heading">New approval request</h2>
+        <form id="request-form" data-testid="request-form">
+          <div class="field"><label for="reference-code">Reference code</label><input id="reference-code" data-testid="reference-code" placeholder="APR-2001" required></div>
+          <div class="field"><label for="request-title">Title</label><input id="request-title" data-testid="request-title" placeholder="Equipment purchase" required></div>
+          <div class="field"><label for="request-amount">Amount</label><input id="request-amount" data-testid="request-amount" type="number" min="0.01" step="0.01" placeholder="250.00" required></div>
+          <button class="primary" type="submit" data-testid="submit-request">Submit request</button>
+        </form>
+        <p id="notice" data-testid="notice" aria-live="polite"></p>
+      </section>
+      <section class="panel" aria-labelledby="requests-heading">
+        <h2 id="requests-heading">Approval requests</h2>
+        <div class="filters">
+          <div><label for="status-filter">Status</label><select id="status-filter" data-testid="status-filter"><option value="">All statuses</option><option>PENDING</option><option>APPROVED</option><option>REJECTED</option></select></div>
+          <div><label for="sort-by">Sort by</label><select id="sort-by" data-testid="sort-by"><option value="created_at">Created date</option><option value="amount">Amount</option></select></div>
+          <div><label for="sort-direction">Direction</label><select id="sort-direction" data-testid="sort-direction"><option value="desc">Descending</option><option value="asc">Ascending</option></select></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Reference</th><th>Request</th><th>Amount</th><th>Creator</th><th>Manager</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="requests-body" data-testid="requests-body"><tr><td colspan="7">Loading…</td></tr></tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+<script>
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  const userSwitcher = $('#user-switcher');
+  let users = [];
+  let currentUserId = Number(localStorage.getItem('approvalDemoUserId') || 1);
+
+  function showError(message) {
+    const banner = $('#error-banner');
+    banner.textContent = message;
+    banner.style.display = message ? 'block' : 'none';
+  }
+  async function api(url, options = {}) {
+    const response = await fetch(url, {
+      ...options,
+      headers: { 'Content-Type': 'application/json', 'X-User-Id': String(currentUserId), ...(options.headers || {}) }
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(body.error || `Request failed (${response.status})`);
+      error.status = response.status;
+      throw error;
+    }
+    return body;
+  }
+  function updateUserInfo() {
+    const user = users.find(item => item.id === currentUserId);
+    $('#current-user-name').textContent = user ? user.name : 'Unknown user';
+    $('#current-user-role').textContent = user ? `${user.role} · ${user.email}` : '';
+    $('#request-form').querySelector('button').disabled = !user || user.role !== 'employee';
+  }
+  async function loadRequests() {
+    try {
+      const params = new URLSearchParams();
+      if ($('#status-filter').value) params.set('status', $('#status-filter').value);
+      params.set('orderBy', $('#sort-by').value);
+      params.set('dir', $('#sort-direction').value);
+      const requests = await api(`/api/requests?${params}`);
+      const tbody = $('#requests-body');
+      tbody.replaceChildren();
+      if (!requests.length) {
+        const row = document.createElement('tr'); const cell = document.createElement('td');
+        cell.colSpan = 7; cell.textContent = 'No requests found.'; row.append(cell); tbody.append(row); return;
+      }
+      for (const request of requests) {
+        const row = document.createElement('tr');
+        const values = [request.reference_code, request.title, `$${Number(request.amount).toFixed(2)}`, request.creator_name, request.manager_name];
+        values.forEach(value => { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); });
+        const statusCell = document.createElement('td'); const badge = document.createElement('span');
+        badge.className = `status ${request.status}`; badge.textContent = request.status; statusCell.append(badge); row.append(statusCell);
+        const actionCell = document.createElement('td'); const actions = document.createElement('div'); actions.className = 'actions';
+        if (request.status === 'PENDING' && users.find(u => u.id === currentUserId)?.role === 'manager') {
+          for (const action of ['approve', 'reject']) {
+            const button = document.createElement('button'); button.textContent = action === 'approve' ? 'Approve' : 'Reject';
+            button.className = action === 'reject' ? 'danger' : ''; button.dataset.testid = `${action}-request-${request.id}`;
+            button.addEventListener('click', () => decide(request.id, action)); actions.append(button);
+          }
+        } else {
+          const placeholder = document.createElement('span'); placeholder.className = 'muted'; placeholder.textContent = '—'; actions.append(placeholder);
+        }
+        actionCell.append(actions); row.append(actionCell); tbody.append(row);
+      }
+    } catch (error) { showError(error.message); }
+  }
+  async function decide(id, action) {
+    showError(''); $('#notice').textContent = '';
+    try {
+      await api(`/api/requests/${id}/${action}`, { method: 'POST' });
+      $('#notice').textContent = `Request ${action}d successfully.`;
+      await loadRequests();
+    } catch (error) { showError(`${error.status || 'API'}: ${error.message}`); }
+  }
+  async function init() {
+    try {
+      users = await fetch('/api/users').then(response => response.json());
+      users.forEach(user => {
+        const option = document.createElement('option'); option.value = user.id;
+        option.textContent = `${user.name} (${user.role})`; userSwitcher.append(option);
+      });
+      if (!users.some(user => user.id === currentUserId)) currentUserId = 1;
+      userSwitcher.value = String(currentUserId); updateUserInfo(); await loadRequests();
+    } catch (error) { showError(error.message); }
+  }
+  userSwitcher.addEventListener('change', () => {
+    currentUserId = Number(userSwitcher.value); localStorage.setItem('approvalDemoUserId', String(currentUserId));
+    showError(''); $('#notice').textContent = ''; updateUserInfo(); loadRequests();
+  });
+  ['#status-filter', '#sort-by', '#sort-direction'].forEach(selector => $(selector).addEventListener('change', loadRequests));
+  $('#request-form').addEventListener('submit', async event => {
+    event.preventDefault(); showError(''); $('#notice').textContent = '';
+    const payload = { reference_code: $('#reference-code').value.trim(), title: $('#request-title').value.trim(), amount: Number($('#request-amount').value) };
+    try {
+      await api('/api/requests', { method: 'POST', body: JSON.stringify(payload) });
+      event.target.reset(); $('#notice').textContent = 'Request submitted successfully.'; await loadRequests();
+    } catch (error) { showError(`${error.status || 'API'}: ${error.message}`); }
+  });
+  init();
+})();
+</script>
+</body>
+</html>

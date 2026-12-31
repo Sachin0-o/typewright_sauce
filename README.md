@@ -20,12 +20,12 @@ API testing using PostMan are on postman/collection
              ┣📂collection
 
 
-# Notes, Test Case, And Bug Report are on /docs 
+# Internship Report, Notes, Test Case, And Bug Report are on /docs 
 
 # Setup
 
 1. Install dependencies:
-   ```b
+
    npm init playwright@latest 
    npx playwright install 
    npx playwright test --project=chromium
