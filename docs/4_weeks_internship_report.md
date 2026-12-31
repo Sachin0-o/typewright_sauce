@@ -147,5 +147,5 @@ Over the four-week internship period, the quality assurance effort followed a st
 
 ## **Links:**
 
-	Note: [QA\_Notes:\_Week\_1\_to\_Week\_4 ](https://docs.google.com/document/d/1TtJK5aTamfTS08gt1vGpYQM07h7bflqOQqA0m1nu7ko/edit?usp=sharing)  
-	Test Case, Bug Report and RTM: [Test Case and Bug Report](https://docs.google.com/spreadsheets/d/1YKKJ7n1mUo88XsleslHamVbcrsGSEfegJrvAKNnazew/edit?usp=sharing)
+	Note: https://docs.google.com/document/d/1TtJK5aTamfTS08gt1vGpYQM07h7bflqOQqA0m1nu7ko/edit?usp=sharing  
+	Test Case, Bug Report and RTM: https://docs.google.com/spreadsheets/d/1YKKJ7n1mUo88XsleslHamVbcrsGSEfegJrvAKNnazew/edit?usp=sharing
