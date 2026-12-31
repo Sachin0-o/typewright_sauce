@@ -1,4 +1,4 @@
-1. ## **Introduction**
+### **1.Introduction**
 
 Over the past four weeks, the internship focused on building a solid foundation in Software Quality Assurance (QA) while gradually progressing into hands-on manual and automated testing. The program began with core theoretical concepts before shifting into practical application, demonstrating how quality assurance integrates directly into the software development process.
 
@@ -22,7 +22,7 @@ To apply these concepts in practice, testing was carried out across a combinatio
 * **ReqRes API:** Used to practice automated API testing and strengthen understanding of request-response validation.  
 * **Internal Colleague Projects:** Two separate peer-developed projects—the Employee Management system and the Hospital Management System (HMS) API—were also tested, providing experience in applying test cases and API validations to active, evolving applications rather than solely static demo sites.
 
-2. ## **Methodology**
+### **2. Methodology**
 
 ### **2.1 Testing Activities**
 
@@ -75,7 +75,7 @@ Automated verification was structured around **Playwright** and **TypeScript** s
 * **Reporting and diagnostics:** Execution outputs were captured through HTML reports, failure screenshots, and Playwright traces, giving clear DOM snapshots, network activity, and step timelines for triage.  
 * **GitHub Actions workflow:** A workflow file automated test runs on repository events (such as pushes or pull requests), installing dependencies, executing checks, and retaining artifacts so results remained verifiable outside a single workstation.
 
-3. ## **Results and Testing Outcomes**
+### **3. Results and Testing Outcomes**
 
 ### **3.1. Test Coverage**
 
@@ -113,7 +113,7 @@ Several technical obstacles were encountered during environment setup, automatio
 * **Test isolation and duplicate data:** Repeated CRUD executions left behind stale records and triggered duplicate-entry failures. Introducing unique test payloads, chained environment IDs, and cleanup steps prevented cross-test interference.  
 * **TypeScript setup and package configuration:** Initial Playwright runs encountered module, type-checking, and script configuration conflicts. Aligning tsconfig, dependency versions, and npm scripts allowed type checking and automated test runs to execute cleanly together.
 
-4. ## **Lessons Learned**
+### **4. Lessons Learned**
 
 The four-week internship reinforced practical engineering habits across test automation, API verification, continuous integration, and quality documentation.
 
@@ -141,11 +141,11 @@ Structured test cases, requirement traceability matrices, and organized API coll
 
 Clear, actionable bug reports shorten triage cycles. Recording a unique Bug ID, severity and priority ratings, environment details, preconditions, step-by-step reproduction instructions, expected versus actual outcomes, and supporting evidence ensures that reported issues can be reliably reproduced and prioritized.
 
-5. ## **Conclusion** 
+### **5. **Conclusion** 
 
 Over the four-week internship period, the quality assurance effort followed a structured progression from foundational planning to automated, verifiable execution. Rather than treating manual checks, browser scripts, and API calls as isolated activities, the work followed SDLC and STLC principles, keeping requirements, test design, execution evidence, and defect tracking connected throughout. Manual testing established the initial baseline for user workflows, edge cases, and expected behavior before automation was introduced. Building on that foundation, Playwright and TypeScript were used to transform repeatable UI scenarios into maintainable, cross-browser automation supported by static type checking, stable locators, and diagnostic artifacts such as HTML reports, screenshots, and execution traces. In parallel, backend verification used a dual-tool approach: Postman supported interactive exploration, environment management, and validation across both REST and GraphQL endpoints, while Playwright API checks integrated status and contract assertions directly into the codebase. Git and GitHub maintained version control and reviewable history, and GitHub Actions automated test execution with retained artifacts beyond a single workstation. Applying this unified workflow across SauceDemo, ReqRes API, and the peer-developed backend service, the Employee Management and Hospital Management System (HMS) APIs established a scalable, auditable, and repeatable testing process.
 
 ## **Links:**
 
-	**Note**: [QA\_Notes:\_Week\_1\_to\_Week\_4 ](https://docs.google.com/document/d/1TtJK5aTamfTS08gt1vGpYQM07h7bflqOQqA0m1nu7ko/edit?usp=sharing)  
-	**Test Case, Bug Report and RTM:** [Test Case and Bug Report](https://docs.google.com/spreadsheets/d/1YKKJ7n1mUo88XsleslHamVbcrsGSEfegJrvAKNnazew/edit?usp=sharing)
+	Note: [QA\_Notes:\_Week\_1\_to\_Week\_4 ](https://docs.google.com/document/d/1TtJK5aTamfTS08gt1vGpYQM07h7bflqOQqA0m1nu7ko/edit?usp=sharing)  
+	Test Case, Bug Report and RTM: [Test Case and Bug Report](https://docs.google.com/spreadsheets/d/1YKKJ7n1mUo88XsleslHamVbcrsGSEfegJrvAKNnazew/edit?usp=sharing)
